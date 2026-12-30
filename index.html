@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <meta name="description" content="Bersihkan pesan dari basa-basi dan pengulangan. Gratis, privat, langsung di browser.">
+    <title>Chat Gak Penting — Filter teks tanpa basa-basi</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Chat Gak Penting, beranda">
+        <span class="brand-mark" aria-hidden="true">cg</span>
+        <span>Chat Gak Penting</span>
+      </a>
+      <a class="github-link" href="https://github.com/iwahashisouta15/chat-gak-penting" target="_blank" rel="noreferrer">Lihat di GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">FILTER TEKS · PRIVAT · GRATIS</p>
+        <h1 id="page-title">Langsung ke intinya.</h1>
+        <p class="intro-copy">Buang basa-basi dan pengulangan dari pesan panjang. Teks diproses di browser—tidak dikirim ke server.</p>
+      </section>
+
+      <section class="workspace" aria-label="Filter teks">
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <label for="source-text">Teks masukan</label>
+            <span id="input-count" class="subtle">0 karakter</span>
+          </div>
+          <textarea id="source-text" rows="11" placeholder="Tempel pesan, email, catatan, atau transkrip di sini…" spellcheck="true"></textarea>
+          <div class="input-footer">
+            <button id="sample-button" class="text-button" type="button">Coba contoh</button>
+            <button id="clear-button" class="text-button" type="button">Hapus teks</button>
+          </div>
+          <button id="filter-button" class="primary-button" type="button">Filter teks <span aria-hidden="true">→</span></button>
+          <p class="shortcut-hint">Pintasan: <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></p>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="panel-heading output-heading">
+            <label for="result-text">Hasil ringkas</label>
+            <button id="copy-button" class="copy-button" type="button" disabled>Salin hasil</button>
+          </div>
+          <textarea id="result-text" rows="15" placeholder="Hasil filter akan muncul di sini…" readonly aria-live="polite"></textarea>
+          <div class="result-footer">
+            <span id="result-stats" class="subtle">Menjaga isi penting, membuang noise.</span>
+            <span id="status" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <p class="note"><strong>Catatan:</strong> Filter berbasis aturan sederhana, bukan AI. Periksa kembali hasilnya sebelum dibagikan.</p>
+    </main>
+
+    <footer class="site-footer">
+      <span>Gratis dan berjalan lokal di browser.</span>
+      <a href="https://github.com/iwahashisouta15/chat-gak-penting" target="_blank" rel="noreferrer">Kode sumber · MIT</a>
+    </footer>
+  </body>
+</html>
