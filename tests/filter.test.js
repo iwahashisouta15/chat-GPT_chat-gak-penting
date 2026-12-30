@@ -7,7 +7,7 @@ test("empty input has no report", () => {
 });
 
 test("removes Indonesian filler and repeated sentences while keeping facts and action", () => {
-  const report = makeReport("Halo, semoga Anda sehat. Pada kesempatan kali ini, kami ingin menginformasikan bahwa rapat diadakan 15 Januari pukul 10.00 WIB. Rapat diadakan 15 Januari pukul 10.00 WIB. Mohon hadir.");
+  const report = makeReport("Halo, semoga Anda sehat. Pada kesempatan kali ini, kami ingin menginformasikan bahwa rapat diadakan 15 Januari pukul 10.00 WIB. Rapat diadakan 15 Januari pukul 10.00 WIB. Mohon hadir. Demikian informasi ini kami sampaikan.");
   assert.match(report, /\*\*INTI:\*\* rapat diadakan 15 Januari pukul 10\.00 WIB\./iu);
   assert.match(report, /\*\*DATA\/ANGKA:\*\* rapat diadakan 15 Januari pukul 10\.00 WIB\./iu);
   assert.match(report, /\*\*AKSI YANG DIMINTA:\*\* Mohon hadir\./iu);

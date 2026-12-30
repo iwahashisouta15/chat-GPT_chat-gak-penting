@@ -6,7 +6,7 @@ const ENGLISH_WORDS = new Set([
 ]);
 
 const GREETING_ONLY = /^(?:halo|hai|hi|hello|selamat\s+(?:pagi|siang|sore|malam)|assalamualaikum)[.!\s]*$/iu;
-const NOISE_SENTENCE = /^(?:terima kasih(?:\s+telah\s+menghubungi(?:\s+kami)?)?|thank you(?:\s+for\s+(?:contacting|reaching out to)\s+us)?|thanks|semoga bermanfaat|hope this helps|demikian(?: informasi(?: ini)?(?: kami sampaikan)?)?|best regards|kind regards|regards|sincerely|hormat kami|salam hormat|pada kesempatan kali ini|seperti yang kita ketahui|as you know)[.!\s]*$/iu;
+const NOISE_SENTENCE = /^(?:terima kasih(?:\s+telah\s+menghubungi(?:\s+kami)?)?|thank you(?:\s+for\s+(?:contacting|reaching out(?:\s+to us)?))?|thanks|semoga(?: Anda)? sehat|semoga bermanfaat|hope this helps|demikian(?: informasi(?: ini)?(?: kami sampaikan)?)?|best regards|kind regards|regards|sincerely|hormat kami|salam hormat|pada kesempatan kali ini|seperti yang kita ketahui|as you know)(?:[,;]\s*(?:semoga bermanfaat|hope this helps))?[.!\s]*$/iu;
 const OPENING_PHRASES = /^(?:pada kesempatan kali ini|seperti yang kita ketahui|on this occasion|as you know|kami ingin menginformasikan bahwa|kami menginformasikan bahwa|saya ingin menginformasikan bahwa|we would like to inform you that|this is to let you know that)\s*[,;:]?\s*/iu;
 const GREETING_PREFIX = /^(?:halo|hai|hi|hello|selamat\s+(?:pagi|siang|sore|malam)|assalamualaikum)\s*[,!:]\s*/iu;
 const INTENSIFIERS = /\b(?:sangat|amat|sekali|very|really|extremely)(?:[\s-]+\b(?:sangat|amat|sekali|very|really|extremely)\b)+/giu;
@@ -30,11 +30,13 @@ function normalizeSentence(sentence) {
 }
 
 function cleanSentence(sentence) {
-  return sentence
-    .replace(GREETING_PREFIX, "")
-    .replace(OPENING_PHRASES, "")
-    .replace(INTENSIFIERS, (match) => match.split(/[\s-]+/u)[0])
-    .trim();
+  let cleaned = sentence.replace(GREETING_PREFIX, "").trim();
+  let previous;
+  do {
+    previous = cleaned;
+    cleaned = cleaned.replace(OPENING_PHRASES, "").trim();
+  } while (cleaned !== previous);
+  return cleaned.replace(INTENSIFIERS, (match) => match.split(/[\s-]+/u)[0]).trim();
 }
 
 function isNoise(sentence) {
@@ -56,16 +58,13 @@ function makeReport(text) {
   const source = text.trim();
   if (!source) return "";
 
+  const sourceSentences = splitSentences(source);
   const seen = new Set();
   const kept = [];
   let removed = 0;
-  for (const original of splitSentences(source)) {
-    if (isNoise(original)) {
-      removed += 1;
-      continue;
-    }
+  for (const original of sourceSentences) {
     const sentence = cleanSentence(original);
-    if (!sentence) {
+    if (!sentence || isNoise(sentence)) {
       removed += 1;
       continue;
     }
@@ -78,7 +77,7 @@ function makeReport(text) {
     kept.push(sentence);
   }
 
-  const english = detectLanguage(kept) === "en";
+  const english = detectLanguage(sourceSentences) === "en";
   const labels = english
     ? { core: "CORE", points: "KEY POINTS", data: "DATA/NUMBERS", action: "REQUESTED ACTION", removed: "REMOVED" }
     : { core: "INTI", points: "POIN PENTING", data: "DATA/ANGKA", action: "AKSI YANG DIMINTA", removed: "DIBUANG" };
